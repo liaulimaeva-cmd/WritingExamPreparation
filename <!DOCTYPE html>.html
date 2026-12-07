@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한국어 중급 II 쓰기 시험 연습실</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #faf8f5;
+      color: #1f2937;
+    }
+    /* 깔끔한 스크롤바 스타일 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f3f0ea;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* 원고지 느낌의 은은한 밑줄 가이드 (선택적 토글 가능) */
+    .lined-paper {
+      background-image: linear-gradient(to bottom, transparent 31px, #e5e7eb 32px);
+      background-size: 100% 32px;
+      line-height: 32px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 상단 헤더 (시험 안내 정보 포함) -->
+  <header class="bg-white border-b border-stone-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#862633] text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+          쓰기
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-bold text-stone-900 tracking-tight">한국어 중급 II 쓰기 시험 연습실</h1>
+            <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-rose-50 text-[#862633] border border-rose-200">
+              실전 대비 AI 첨삭
+            </span>
+          </div>
+          <p class="text-xs text-stone-500 mt-0.5">
+            총 20점 (4개 주제 중 2문제 출제 / 각 10점)
+          </p>
+        </div>
+      </div>
+
+      <!-- 우측 시험 타이머 위젯 (사용자 시간 설정 가능) -->
+      <div class="flex items-center gap-2 self-start md:self-auto bg-stone-100 px-3.5 py-2 rounded-xl border border-stone-200 flex-wrap">
+        <div class="flex items-center gap-1 text-xs font-medium text-stone-600">
+          <span>시간 설정:</span>
+          <input
+            type="number"
+            id="customMinutesInput"
+            value="35"
+            min="1"
+            max="180"
+            onchange="setCustomTimerMinutes()"
+            class="w-12 px-1.5 py-0.5 text-center font-bold text-stone-800 bg-white border border-stone-300 rounded-md focus:outline-none focus:border-[#862633]"
+            aria-label="타이머 분 설정"
+          />
+          <span>분</span>
+        </div>
+        <span class="text-stone-300">|</span>
+        <span id="timerDisplay" class="font-mono text-base font-bold text-[#862633] w-14 text-center">35:00</span>
+        <button id="timerToggleBtn" onclick="toggleTimer()" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white text-stone-700 border border-stone-300 hover:bg-stone-50 transition">
+          시작
+        </button>
+        <button onclick="resetTimer()" class="px-2 py-1 text-xs font-medium rounded-lg text-stone-500 hover:text-stone-800 hover:bg-stone-200/60 transition" title="타이머 초기화">
+          초기화
+        </button>
+      </div>
+    </div>
+
+    <!-- 4가지 시험 주제 탭 네비게이션 -->
+    <div class="bg-stone-50/90 border-t border-stone-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="flex overflow-x-auto py-2.5 gap-2 no-scrollbar" aria-label="시험 주제 선택">
+          <button onclick="selectTopic(0)" id="tab-0" class="topic-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">1</span>
+            <span>좋은 리더의 첫 번째 조건</span>
+          </button>
+          <button onclick="selectTopic(1)" id="tab-1" class="topic-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">2</span>
+            <span>직업 소개</span>
+          </button>
+          <button onclick="selectTopic(2)" id="tab-2" class="topic-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">3</span>
+            <span>설문조사 내용 설명하기</span>
+            <span class="px-1.5 py-0.5 text-[10px] rounded-md bg-amber-100 text-amber-800 font-bold">랜덤 그래프</span>
+          </button>
+          <button onclick="selectTopic(3)" id="tab-3" class="topic-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">4</span>
+            <span>환경 문제와 개선 방안</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 알림 메시지 배너 (alert 대체용) -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-stone-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 transition-all">
+    <span id="toastIcon">ℹ️</span>
+    <span id="toastText">알림 메시지</span>
+  </div>
+
+  <!-- 메인 작업 영역: 좌측(문제 및 가이드) / 우측(답안 작성 및 AI 채점) -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- 좌측 패널: 주제 안내, 구조 개요, 그래프, 모범 답안 (5칸) -->
+      <section class="lg:col-span-5 space-y-5">
+
+        <!-- 주제 카드 -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span id="topicBadge" class="inline-block px-2.5 py-1 rounded-lg bg-rose-50 text-[#862633] text-xs font-bold mb-2">
+                주제 1 / 배점 10점
+              </span>
+              <h2 id="topicTitle" class="text-xl font-bold text-stone-900">좋은 리더의 첫 번째 조건</h2>
+            </div>
+            <!-- 주제 3일 때만 보이는 새 그래프 생성 버튼 -->
+            <button id="newChartBtn" onclick="generateRandomSurvey()" class="hidden shrink-0 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>새 그래프 만들기</span>
+            </button>
+          </div>
+
+          <p id="topicDescription" class="text-sm text-stone-600 mt-2.5 leading-relaxed">
+            제시된 글의 구조(처음 - 중간 - 끝)에 맞추어 자신의 생각을 논리적으로 써 보세요.
+          </p>
+
+          <!-- 주제 3 전용: 동적 설문조사 인포그래픽 카드 -->
+          <div id="surveyGraphicContainer" class="hidden mt-4 rounded-2xl border-2 border-sky-200 bg-gradient-to-b from-sky-50/70 to-white p-4 shadow-inner">
+            <!-- 자바스크립트로 그래프가 렌더링됩니다 -->
+          </div>
+
+          <!-- 글의 구조 개요 (PDF의 표 내용 반영) -->
+          <div id="structureBox" class="mt-4 bg-stone-50 rounded-xl border border-stone-200 p-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2.5 flex items-center gap-1.5">
+              <span>📋</span>
+              <span>글의 구성 안내 (꼭 포함해야 할 내용)</span>
+            </h3>
+            <div id="structureList" class="space-y-2 text-sm">
+              <!-- 구조 항목 동적 삽입 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 필수 표현 & 모범 답안 토글 카드 -->
+        <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm">
+          <div class="grid grid-cols-2 border-b border-stone-200 bg-stone-50">
+            <button onclick="toggleHelperTab('expressions')" id="helperTab-expressions" class="py-3 px-4 text-xs sm:text-sm font-bold text-[#862633] bg-white border-b-2 border-[#862633] transition">
+              💡 유용한 문형 · 표현
+            </button>
+            <button onclick="toggleHelperTab('sample')" id="helperTab-sample" class="py-3 px-4 text-xs sm:text-sm font-semibold text-stone-500 hover:text-stone-800 transition">
+              📖 모범 답안 보기
+            </button>
+          </div>
+
+          <!-- 유용한 표현 패널 -->
+          <div id="helperContent-expressions" class="p-5 space-y-3 text-sm">
+            <!-- 동적 삽입 -->
+          </div>
+
+          <!-- 모범 답안 패널 (기본 숨김 처리로 스스로 먼저 연습 유도) -->
+          <div id="helperContent-sample" class="hidden p-5">
+            <div id="sampleBlurNotice" class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-center space-y-2.5">
+              <p class="text-xs sm:text-sm text-amber-900 font-medium">
+                먼저 스스로 글을 써 본 뒤에 모범 답안을 확인하면 실력이 훨씬 빨리 늘어요!
+              </p>
+              <button onclick="revealSampleAnswer()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">
+                모범 답안 펼치기
+              </button>
+            </div>
+            <div id="sampleAnswerText" class="hidden space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-[#862633] bg-rose-50 px-2.5 py-1 rounded-lg">선생님 모범 답안 예시</span>
+                <button onclick="hideSampleAnswer()" class="text-xs text-stone-400 hover:text-stone-700 underline">다시 가리기</button>
+              </div>
+              <div id="sampleBody" class="text-sm text-stone-800 leading-7 whitespace-pre-line bg-stone-50 p-4 rounded-xl border border-stone-200">
+                <!-- 모범 답안 본문 -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 우측 패널: 답안 작성(직접 입력 / 손글씨 사진) 및 AI 채점 결과 (7칸) -->
+      <section class="lg:col-span-7 space-y-5">
+
+        <!-- 답안 입력 카드 -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
+          <!-- 입력 방식 선택 탭 -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-200">
+            <div class="inline-flex p-1 rounded-xl bg-stone-100 border border-stone-200 self-start">
+              <button onclick="switchInputMode('text')" id="modeBtn-text" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-stone-900 shadow-sm transition flex items-center gap-1.5">
+                <span>⌨️</span>
+                <span>직접 입력하기</span>
+              </button>
+              <button onclick="switchInputMode('image')" id="modeBtn-image" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 transition flex items-center gap-1.5">
+                <span>📷</span>
+                <span>손글씨 사진 올리기</span>
+              </button>
+            </div>
+
+            <!-- 직접 입력 모드일 때 글자 수 & 줄 노트 옵션 -->
+            <div id="textModeControls" class="flex items-center gap-3 text-xs text-stone-600">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                <input type="checkbox" id="linedPaperToggle" onchange="toggleLinedPaper()" class="rounded text-[#862633] focus:ring-[#862633]" />
+                <span>줄 노트 보기</span>
+              </label>
+              <span class="text-stone-300">|</span>
+              <div class="bg-stone-100 px-2.5 py-1 rounded-lg font-medium">
+                공백 포함 <strong id="charCountWithSpace" class="text-[#862633]">0</strong>자 · 제외 <strong id="charCountNoSpace" class="text-stone-800">0</strong>자
+              </div>
+            </div>
+          </div>
+
+          <!-- 모드 1: 직접 입력 텍스트 영역 -->
+          <div id="inputArea-text" class="mt-4">
+            <textarea
+              id="essayTextarea"
+              rows="13"
+              oninput="updateCharCount()"
+              placeholder="여기에 에세이를 작성해 주세요."
+              class="w-full rounded-xl border border-stone-300 p-4 text-base text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#862633]/30 focus:border-[#862633] transition resize-y leading-8"
+            ></textarea>
+            <div class="flex items-center justify-between mt-2 text-xs text-stone-400">
+              <span>권장 분량: 약 400자 ~ 600자 (3문단 구성)</span>
+              <button onclick="clearEssayText()" class="hover:text-rose-600 transition">내용 지우기</button>
+            </div>
+          </div>
+
+          <!-- 모드 2: 손글씨 사진 업로드 영역 -->
+          <div id="inputArea-image" class="hidden mt-4">
+            <div id="dropZone" onclick="document.getElementById('handwritingInput').click()" class="border-2 border-dashed border-stone-300 hover:border-[#862633] bg-stone-50/70 hover:bg-rose-50/20 rounded-2xl p-6 text-center cursor-pointer transition">
+              <input type="file" id="handwritingInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+              <div id="uploadPlaceholder" class="space-y-2 py-4">
+                <div class="w-12 h-12 rounded-2xl bg-white border border-stone-200 shadow-sm mx-auto flex items-center justify-center text-2xl">
+                  📝
+                </div>
+                <p class="text-sm font-bold text-stone-800">공책이나 원고지에 손으로 쓴 글 사진을 올려주세요</p>
+                <p class="text-xs text-stone-500">스마트폰으로 바로 찍거나 갤러리에서 사진을 선택할 수 있어요 (JPG, PNG)</p>
+                <div class="pt-2">
+                  <span class="inline-block px-4 py-2 rounded-xl bg-white border border-stone-300 text-xs font-semibold text-stone-700 shadow-sm">
+                    사진 선택 / 카메라 촬영
+                  </span>
+                </div>
+              </div>
+
+              <!-- 업로드된 이미지 미리보기 -->
+              <div id="imagePreviewWrapper" class="hidden space-y-3" onclick="event.stopPropagation()">
+                <div class="relative rounded-xl overflow-hidden border border-stone-200 bg-stone-900 max-h-96 flex items-center justify-center">
+                  <img id="imagePreview" src="" alt="업로드한 손글씨 답안" class="max-h-96 w-auto object-contain" />
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span id="imageFileName" class="text-stone-600 font-medium truncate max-w-xs">photo.jpg</span>
+                  <div class="flex items-center gap-2">
+                    <button onclick="document.getElementById('handwritingInput').click()" class="px-3 py-1.5 rounded-lg bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold transition">
+                      다른 사진 선택
+                    </button>
+                    <button onclick="removeUploadedImage()" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-semibold transition">
+                      삭제
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI 채점 실행 버튼 -->
+          <div class="mt-5 pt-4 border-t border-stone-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p class="text-xs text-stone-500">
+              AI 선생님이 맞춤법, 문법, 글의 구조를 꼼꼼하게 확인하고 10점 만점으로 채점해 드려요.
+            </p>
+            <button id="gradeBtn" onclick="submitForGrading()" class="w-full sm:w-auto shrink-0 px-6 py-3 rounded-xl bg-[#862633] hover:bg-[#6e1e29] active:scale-[0.99] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+              <span>✨</span>
+              <span>AI 채점 및 첨삭 받기</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 로딩 상태 표시 카드 -->
+        <div id="loadingCard" class="hidden bg-white rounded-2xl border border-stone-200 p-8 text-center shadow-sm space-y-3">
+          <div class="w-10 h-10 border-4 border-rose-200 border-t-[#862633] rounded-full animate-spin mx-auto"></div>
+          <h3 class="text-base font-bold text-stone-900">AI 한국어 선생님이 글을 읽고 있어요...</h3>
+          <p class="text-xs text-stone-500">맞춤법, 띄어쓰기, 문법과 글의 흐름을 확인하고 있습니다. 잠시만 기다려 주세요!</p>
+        </div>
+
+        <!-- AI 채점 결과 카드 -->
+        <div id="feedbackCard" class="hidden bg-white rounded-2xl border-2 border-[#862633]/20 p-6 shadow-md space-y-6">
+          <!-- 상단 점수 및 총평 -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-stone-200">
+            <div>
+              <span class="text-xs font-bold text-[#862633] uppercase tracking-wider">채점 결과 리포트</span>
+              <h3 class="text-xl font-extrabold text-stone-900 mt-0.5">선생님의 꼼꼼 첨삭 피드백</h3>
+              <p id="feedbackSummary" class="text-sm text-stone-600 mt-1.5 leading-relaxed"></p>
+            </div>
+            <div class="shrink-0 bg-rose-50 border border-rose-200 rounded-2xl px-5 py-3 text-center">
+              <div class="text-xs font-semibold text-rose-800">예상 점수</div>
+              <div class="text-3xl font-extrabold text-[#862633] mt-0.5">
+                <span id="feedbackScore">8.5</span><span class="text-base font-bold text-rose-400"> / 10점</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 손글씨 인식 결과 (사진 업로드 시에만 표시) -->
+          <div id="transcribedSection" class="hidden bg-stone-50 rounded-xl border border-stone-200 p-4">
+            <h4 class="text-xs font-bold text-stone-600 mb-2 flex items-center gap-1.5">
+              <span>🔍</span>
+              <span>사진에서 읽은 내 손글씨 내용</span>
+            </h4>
+            <p id="transcribedText" class="text-sm text-stone-800 whitespace-pre-line leading-relaxed"></p>
+          </div>
+
+          <!-- 잘한 점 -->
+          <div class="bg-emerald-50/70 rounded-xl border border-emerald-200 p-4">
+            <h4 class="text-sm font-bold text-emerald-900 mb-2 flex items-center gap-1.5">
+              <span>👏</span>
+              <span>잘한 점</span>
+            </h4>
+            <ul id="feedbackStrengths" class="space-y-1.5 text-sm text-emerald-950 list-disc list-inside">
+              <!-- 동적 삽입 -->
+            </ul>
+          </div>
+
+          <!-- 고쳐야 할 부분 (맞춤법 / 문법 / 어휘) -->
+          <div>
+            <h4 class="text-sm font-bold text-stone-900 mb-3 flex items-center gap-1.5">
+              <span>✏️</span>
+              <span>고쳐야 할 부분 (맞춤법 · 띄어쓰기 · 문법)</span>
+            </h4>
+            <div id="feedbackCorrections" class="space-y-2.5">
+              <!-- 동적 삽입 -->
+            </div>
+          </div>
+
+          <!-- 글의 구성 및 내용 조언 -->
+          <div class="bg-amber-50/70 rounded-xl border border-amber-200 p-4">
+            <h4 class="text-sm font-bold text-amber-900 mb-1.5 flex items-center gap-1.5">
+              <span>🧩</span>
+              <span>내용 및 구성 피드백</span>
+            </h4>
+            <p id="feedbackStructure" class="text-sm text-amber-950 leading-relaxed"></p>
+          </div>
+
+          <!-- 더 자연스러운 수정본 -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="text-sm font-bold text-stone-900 flex items-center gap-1.5">
+                <span>🌟</span>
+                <span>더 자연스럽게 고친 글 (수정본)</span>
+              </h4>
+              <button onclick="copyRevisedText()" class="px-3 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-stone-700 transition">
+                수정본 복사하기
+              </button>
+            </div>
+            <div id="feedbackRevised" class="bg-stone-50 rounded-xl border border-stone-200 p-4 text-sm text-stone-800 leading-7 whitespace-pre-line">
+              <!-- 동적 삽입 -->
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-stone-200 py-4 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-stone-400">
+      한국어 중급 II 쓰기 시험 대비 연습 사이트 · 시험 화이팅하세요!
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 시험 주제 데이터 (업로드된 PDF 공지사항 기준 4개 주제 완벽 반영)
+    // =========================================================================
+    const TOPICS = [
+      {
+        id: 0,
+        badge: "주제 1 / 배점 10점",
+        title: "좋은 리더의 첫 번째 조건",
+        description: "좋은 리더가 되기 위해 가장 중요하다고 생각하는 첫 번째 조건을 정하고, 아래 구조에 맞추어 글을 쓰세요.",
+        structure: [
+          { part: "처음", items: ["리더의 역할 및 중요성"] },
+          { part: "중간", items: ["좋은 리더가 되기 위해 반드시 갖추어야 할 조건과 그 이유"] },
+          { part: "끝", items: ["중심 생각 정리 및 강조"] }
+        ],
+        expressions: [
+          { pattern: "~기 위해 노력하는 사람이다", example: "리더는 좋은 결과를 만들기 위해 노력하는 사람이다." },
+          { pattern: "~는 것이 아니라 ~(으)ㄴ/는 역할을 해야 한다", example: "일을 시키기만 하는 것이 아니라 돕는 역할을 해야 한다." },
+          { pattern: "내가 생각하는 ~의 첫 번째 조건은 바로 '~'이다", example: "내가 생각하는 좋은 리더의 첫 번째 조건은 바로 '공감 능력'이다." },
+          { pattern: "~(으)ㄹ수록 ~게 된다", example: "이야기를 잘 들어줄수록 구성원들이 더 힘을 내서 일하게 된다." },
+          { pattern: "이를 위해서는 ~태도가 무엇보다 중요할 것이다", example: "이를 위해서는 귀를 기울일 수 있는 태도가 무엇보다 중요할 것이다." }
+        ],
+        sampleAnswer: `리더는 어떠한 상황에서도 구성원들을 이끌며 좋은 결과를 만들기 위해 노력하는 사람이다. 진정한 리더는 가만히 앉아서 일을 시키기만 하는 것이 아니라 구성원들이 더욱 발전할 수 있게 돕는 가이드의 역할을 해야 한다. 그렇다면 이러한 리더가 되기 위해 반드시 갖추어야 하는 조건은 무엇일까?
+
+뛰어난 두뇌와 열정, 창의력 등 다양한 능력이 필요하겠지만 내가 생각하는 좋은 리더의 첫 번째 조건은 바로 '공감 능력'이다. 일을 하다 보면 항상 생각하지 못한 문제가 생기기 때문에 구성원들이 힘들어질 때가 많다. 그런데 이렇게 힘든 일이 있을 때 구성원들의 마음을 생각하지 않고 더 열심히 하라고만 말하는 리더를 쉽게 볼 수 있다. 구성원들과 함께 좋은 결과를 만들고자 하는 것이지만 구성원들이 리더에게 가장 원하는 것은 자신들의 마음을 먼저 알아주는 것이다. 평소에 우리가 친구에게 힘든 일을 이야기할 때도 현실적인 조언을 듣고 싶기보다는 힘든 상황을 이해받고 싶은 마음이 더 크다. 나의 마음을 알아주는 것이 가장 큰 위로가 되기 때문이다. 그리고 이것은 일을 할 때도 마찬가지이므로 리더가 구성원들의 이야기를 잘 들어주고 공감해 줄수록 구성원들이 더 힘을 내서 일을 잘할 수 있게 된다.
+
+좋은 리더는 결과에만 집중하는 사람이 아니다. 모두가 만족할 수 있는 좋은 과정을 만드는 사람이다. 이를 위해서는 구성원들의 마음에 진심으로 공감하며 귀를 기울일 수 있는 태도가 무엇보다 중요할 것이다.`
+      },
+      {
+        id: 1,
+        badge: "주제 2 / 배점 10점",
+        title: "직업 소개",
+        description: "최근 주목받고 있거나 소개하고 싶은 직업을 하나 선택하여, 하는 일과 필요한 능력 및 태도를 설명하는 글을 쓰세요.",
+        structure: [
+          { part: "처음", items: ["소개하고 싶은 직업"] },
+          { part: "중간", items: ["하는 일", "필요한 능력 및 태도"] },
+          { part: "끝", items: ["마무리 (직업의 중요성과 전망)"] }
+        ],
+        expressions: [
+          { pattern: "새롭게 주목받고 있는 직업 가운데 하나가 바로 '~'이다", example: "최근 새롭게 주목받고 있는 직업 가운데 하나가 바로 '정보 보호 전문가'이다." },
+          { pattern: "~는 말 그대로 ~일을 한다", example: "'정보 보호 전문가'는 말 그대로 정보를 보호하는 일을 한다." },
+          { pattern: "~기 위해서는 ~것이 가장 기본이지만", example: "전문가가 되기 위해서는 IT 기술을 익히는 것이 가장 기본이지만," },
+          { pattern: "~(으)ㄹ 수 있는 사고력 / 창의력도 중요하게 요구된다", example: "새로운 방법을 개발할 수 있는 창의력도 중요하게 요구된다." },
+          { pattern: "뿐만 아니라 ~태도도 필요하다", example: "뿐만 아니라 소통과 토론을 즐기는 태도도 필요하다." },
+          { pattern: "~현시대에 '~'는 없어서는 안 될 중요한 직업이다", example: "정보 보호가 중요한 현시대에 없어서는 안 될 중요한 직업이다." }
+        ],
+        sampleAnswer: `요즘 가장 인기 있는 직업 중 하나인 '크리에이터'는 몇 년 전까지만 해도 대부분의 사람들이 잘 모르는 직업이었다. 이렇게 사회의 변화와 함께 직업의 세계에도 끊임없는 변화가 일어나고 있는데 최근 새롭게 주목받고 있는 직업 가운데 하나가 바로 '정보 보호 전문가'이다.
+
+'정보 보호 전문가'는 말 그대로 정보를 보호하는 일을 한다. 컴퓨터에 들어 있는 정보를 지키고 바이러스의 발생과 해커의 침입에 대비한다. '정보 보호 전문가'는 다양한 분야에서 일할 수 있지만 특히 소프트웨어, 금융, 모바일 분야에서 활발하게 일하고 있다. 이러한 '정보 보호 전문가'가 되기 위해서는 IT 기술을 익히는 것이 가장 기본이지만 해킹 기술과 악성 코드를 분석할 수 있는 사고력을 갖추어야 하며 새로운 정보 보호 방법을 개발할 수 있는 창의력도 중요하게 요구된다. 뿐만 아니라 정보 보호 방법을 의논하고 설명해야 하는 일도 많기 때문에 소통과 토론을 즐기는 태도도 필요하다.
+
+해킹의 기술은 갈수록 발전하고 수없이 많은 정보들이 빠르게 이동하고 있다. 따라서 국가와 기업, 개인의 중요한 정보와 비밀을 보호하는 일의 중요성도 함께 커지고 있다. 정보를 개발하는 것만큼 보호하는 것이 중요한 현시대에 '정보 보호 전문가'는 없어서는 안 될 중요한 직업이다.`
+      },
+      {
+        id: 2,
+        badge: "주제 3 / 배점 10점 (출제 시 그래프 변경 가능)",
+        title: "설문조사 내용 설명하기",
+        description: "아래 설문조사 그래프를 보고 조사 제목, 조사 결과(순위와 비율), 결과 해석 순서로 내용을 정리하여 쓰세요. '새 그래프 만들기'를 누르면 다른 설문조사로 연습할 수 있습니다.",
+        structure: [
+          { part: "조사 제목", items: ["조사 기관, 조사 대상, 조사 주제 밝히기"] },
+          { part: "조사 결과", items: ["전체 찬성/응답 비율 및 세부 질문별 1위~꼴찌 수치 설명"] },
+          { part: "결과 해석", items: ["조사 결과를 통해 알 수 있는 점과 원인 분석"] }
+        ],
+        expressions: [
+          { pattern: "[조사 제목] (어디)에서 (누구)를 대상으로 '(무엇)'에 대해 설문 조사를 실시하였다.", example: "잡코리아와 알바몬에서 직장인 1,164명을 대상으로 '주 4일제'에 대한 설문 조사를 실시하였다." },
+          { pattern: "[조사 결과] 그 결과, 전체의 00%가 ~다고 답변하였다 / ~는 것으로 나타났다.", example: "설문 조사 결과, 직장인의 88.3%가 주 4일제 도입에 찬성하는 것으로 나타났다." },
+          { pattern: "[조사 결과] ~에 대해서는 'A'이/가 00%로 가장 높았고, 'B' 00%, 'C' 00% 순이었다.", example: "가장 쉬고 싶은 요일은 수요일이 37.2%로 가장 높았고, 금요일 35.7%, 월요일 25.2% 순이었다." },
+          { pattern: "[조사 결과] 반면 'D'와 'E'는 각각 00%, 00%로 매우 낮게 나타났다.", example: "반면 목요일과 화요일은 각각 1.4%, 0.6%로 매우 낮게 나타났다." },
+          { pattern: "[결과 해석] 이러한 결과를 통해 ~을/를 알 수 있다 / ~때문인 것으로 보인다.", example: "이러한 결과를 통해 많은 직장인이 주 4일제를 긍정적으로 생각하고 있음을 알 수 있다." }
+        ],
+        sampleAnswer: "" // 현재 선택된 그래프에 따라 동적으로 제공
+      },
+      {
+        id: 3,
+        badge: "주제 4 / 배점 10점",
+        title: "환경 문제와 개선 방안",
+        description: "심각해지고 있는 환경 문제(예: 해양 오염, 쓰레기 문제, 대기 오염 등) 하나를 정해 원인과 결과, 개선 방안을 쓰세요.",
+        structure: [
+          { part: "서론", items: ["환경 오염의 심각성", "문제 제기"] },
+          { part: "본론", items: ["오염의 원인과 결과", "개선 방안 (개인 / 사회·기업)"] },
+          { part: "결론", items: ["마무리 (노력 촉구 및 강조)"] }
+        ],
+        expressions: [
+          { pattern: "하지만 최근에는 이처럼 소중한 ~이/가 심각한 ~으로 계속 병들어 가고 있다.", example: "하지만 최근에는 이처럼 소중한 바다가 심각한 해양 오염으로 계속 병들어 가고 있다." },
+          { pattern: "~이란 ~현상을 말한다.", example: "해양 오염이란 인간이 활동하며 생긴 쓰레기가 바다로 흘러 들어가 수질을 오염시키는 현상을 말한다." },
+          { pattern: "이러한 위협은 결국 인간에게로 돌아와 ~을/를 유발한다.", example: "이러한 위협은 결국 인간에게로 돌아와 각종 질병을 유발한다." },
+          { pattern: "그렇다면 이러한 ~을/를 막기 위해 우리가 해야 하는 일은 무엇일까?", example: "그렇다면 이러한 해양 오염을 막기 위해 우리가 해야 하는 일은 무엇일까?" },
+          { pattern: "~을/를 적극적으로 실천해야 하며, 기업에서는 ~관리하여야 한다.", example: "일회용품 사용 줄이기를 적극적으로 실천해야 하며, 기업에서는 철저하게 관리하여야 한다." },
+          { pattern: "이러한 노력을 통해 ~하지 않는 한, ~밝은 미래는 없다.", example: "이러한 노력을 통해 해양 오염을 개선하지 않는 한, 인류에게 다가올 밝은 미래는 없다." }
+        ],
+        sampleAnswer: `바다는 지구의 71%를 차지하고 지구에 존재하는 물 가운데 약 97.5%를 차지한다. 우리는 바다를 통해 해산물과 에너지를 얻고 아름다운 추억을 쌓기도 한다. 하지만 최근에는 이처럼 소중한 바다가 심각한 해양 오염으로 계속 병들어 가고 있다.
+
+해양 오염이란 인간이 활동하며 생긴 쓰레기가 바다로 흘러 들어가 수질을 오염시키는 현상을 말한다. UN의 보고에 따르면 매년 8백만 톤의 쓰레기가 바다에 버려지고 10만여 마리의 해양 생물들이 이러한 해양 오염으로 인해 생명을 잃고 있다. 바다에 떠다니는 빨대나 비닐, 플라스틱 등이 해양 동물들의 몸에 걸리거나 입 안으로 들어가 생명을 위협하고 이러한 위협은 결국 인간에게로 돌아와 각종 질병을 유발한다. 특히, 미세 플라스틱을 흡수한 생물이 인간에게 미치는 악영향이 심각한 문제로 떠오르고 있다. 그렇다면 이러한 해양 오염을 막기 위해 우리가 해야 하는 일은 무엇일까? 먼저, 해양은 육지보다 정화 비용과 시간이 많이 들기 때문에 오염되지 않도록 예방하는 것이 무엇보다 중요하다. 바다로 흘러 들어가는 쓰레기를 줄여야 한다는 것이다. 철저한 분리수거와 일회용품 사용 줄이기를 적극적으로 실천해야 하며, 기업에서는 폐수 정화 시설을 늘리고 기름 유출 사고가 일어나지 않도록 철저하게 관리하여야 한다.
+
+이러한 노력을 통해 해양 오염을 개선하지 않는 한, 인류에게 다가올 밝은 미래는 없다. 더 이상 해양 오염의 심각성을 간과하지 않고 지구의 보물인 바다를 다 함께 지켜내야 할 것이다.`
+      }
+    ];
+
+    // =========================================================================
+    // 2. 주제 3 설문조사 그래프 데이터셋 (첫 번째는 PDF 원본, 이후 랜덤 생성 가능)
+    // =========================================================================
+    const SURVEY_PRESETS = [
+      {
+        headline: "직장인 88.3% ‘주4일제’ 찬성한다",
+        source: "자료제공: 잡코리아X알바몬 (직장인 1,164명 설문조사 결과)",
+        orgName: "잡코리아와 알바몬",
+        targetGroup: "직장인 1,164명",
+        topicKeyword: "주 4일제",
+        mainStatText: "직장인의 88.3%가 주 4일제 도입에 찬성하는 것으로 나타났다.",
+        q1Title: "Q. 주4일제 시행 시 가장 쉬고 싶은 요일은?",
+        q1Items: [
+          { label: "수요일", pct: 37.2, color: "bg-sky-500" },
+          { label: "금요일", pct: 35.7, color: "bg-indigo-700" },
+          { label: "월요일", pct: 25.2, color: "bg-slate-700" },
+          { label: "목요일", pct: 1.4, color: "bg-slate-800" },
+          { label: "화요일", pct: 0.6, color: "bg-slate-900" }
+        ],
+        q2Title: "Q. 주4일제 시행 시 가장 먼저 하고 싶은 일은? (*복수응답)",
+        q2Items: [
+          { label: "취미생활 시작", pct: 44.5 },
+          { label: "쇼핑/운동 등 개인 시간", pct: 35.5 },
+          { label: "아무 생각 없이 쉬기", pct: 30.7 },
+          { label: "병원/은행 등 개인 잡무", pct: 23.3 },
+          { label: "가족과의 시간", pct: 22.9 }
+        ],
+        sampleAnswer: `잡코리아와 알바몬에서 직장인 1,164명을 대상으로 '주 4일제'에 대한 설문 조사를 실시하였다.
+
+설문 조사 결과, 직장인의 88.3%가 주 4일제 도입에 찬성하는 것으로 나타났다. 세부 질문에 대한 응답을 살펴보면, 우선 주 4일제가 시행될 경우 가장 쉬고 싶은 요일은 수요일이 37.2%로 가장 높았다. 그 다음은 금요일 35.7%, 월요일 25.2% 순이었다. 반면 목요일과 화요일은 각각 1.4%, 0.6%로 매우 낮게 나타났다. 다음으로 쉬는 날 가장 먼저 하고 싶은 일에 대한 응답은 취미생활 시작이 44.5%로 가장 많았고, 쇼핑이나 운동 등 개인 시간 보내기 35.5%, 아무 생각 없이 쉬기 30.7%, 개인 잡무 23.3%가 그 뒤를 이었다. 반면 가족과의 시간은 22.9%로 가장 낮게 나타났다.
+
+이러한 결과를 통해 많은 직장인이 주 4일제를 긍정적으로 생각하고 있음을 알 수 있다. 특히 수요일과 금요일을 쉬고 싶어 하는 비율이 높은 것으로 보아, 직장인들은 주중의 피로를 줄이거나 주말과 연결된 긴 휴식을 원한다고 볼 수 있다. 또한 쉬는 날에 취미생활이나 개인 시간을 보내고 싶다는 응답이 많은 것은 직장인들이 일과 생활의 균형, 자기계발, 스트레스 해소를 중요하게 생각하기 때문으로 보인다.`
+      },
+      {
+        headline: "대학생 91.4% ‘생성형 AI 학습 활용’ 도움 된다",
+        source: "자료제공: 대학내일20대연구소 (대학생 850명 설문조사 결과)",
+        orgName: "대학내일20대연구소",
+        targetGroup: "대학생 850명",
+        topicKeyword: "생성형 AI 학습 활용",
+        mainStatText: "대학생의 91.4%가 학습에 생성형 AI를 활용하는 것이 도움이 된다고 응답하였다.",
+        q1Title: "Q. AI 도구를 가장 자주 사용하는 분야는?",
+        q1Items: [
+          { label: "자료 조사", pct: 41.8, color: "bg-sky-500" },
+          { label: "외국어 번역", pct: 28.5, color: "bg-indigo-700" },
+          { label: "글쓰기 요약", pct: 19.2, color: "bg-slate-700" },
+          { label: "코딩/분석", pct: 7.5, color: "bg-slate-800" },
+          { label: "기타", pct: 3.0, color: "bg-slate-900" }
+        ],
+        q2Title: "Q. AI 활용 시 가장 걱정되는 점은? (*복수응답)",
+        q2Items: [
+          { label: "잘못된 정보 제공", pct: 52.4 },
+          { label: "스스로 생각하는 힘 저하", pct: 41.0 },
+          { label: "저작권 및 표절 문제", pct: 29.8 },
+          { label: "개인정보 유출 우려", pct: 18.6 },
+          { label: "유료 결제 비용 부담", pct: 14.2 }
+        ],
+        sampleAnswer: `대학내일20대연구소에서 대학생 850명을 대상으로 '생성형 AI 학습 활용'에 대해 설문 조사를 실시하였다.
+
+그 결과, 전체의 91.4%가 학습에 AI를 활용하는 것이 도움이 된다고 답변하였다. 세부 질문에 대한 응답을 살펴보면, 우선 AI 도구를 가장 자주 사용하는 분야는 자료 조사가 41.8%의 응답률을 얻어 1위를 차지하였으며, 외국어 번역이 28.5%, 글쓰기 요약이 19.2%로 그 뒤를 이었다. 반면 코딩 및 분석과 기타는 각각 7.5%, 3.0%로 낮게 나타났다. 다음으로 AI 활용 시 가장 걱정되는 점에 대해서는 잘못된 정보 제공이 52.4%로 가장 많았고, 스스로 생각하는 힘 저하 41.0%, 저작권 및 표절 문제 29.8%, 개인정보 유출 우려 18.6% 순이었다. 유료 결제 비용 부담은 14.2%로 가장 낮았다.
+
+이러한 조사 결과를 통해 많은 대학생이 과제와 외국어 공부를 위해 AI를 적극적으로 활용하고 있음을 알 수 있다. 다만 잘못된 정보나 사고력 저하를 걱정하는 비율이 높은 것으로 보아, AI의 답변을 무조건 믿기보다는 비판적으로 확인하며 올바르게 사용하는 태도가 필요한 것으로 보인다.`
+      },
+      {
+        headline: "2030 세대 84.6% ‘친환경 소비 실천’ 의향 있다",
+        source: "자료제공: 한국소비자원 (2030 성인 남녀 1,200명 설문조사 결과)",
+        orgName: "한국소비자원",
+        targetGroup: "2030 성인 남녀 1,200명",
+        topicKeyword: "친환경 소비 실천",
+        mainStatText: "응답자의 84.6%가 환경 보호를 위해 친환경 소비를 실천할 의향이 있다고 밝혔다.",
+        q1Title: "Q. 평소 가장 잘 실천하는 친환경 행동은?",
+        q1Items: [
+          { label: "텀블러 사용", pct: 39.5, color: "bg-sky-500" },
+          { label: "장바구니 이용", pct: 31.2, color: "bg-indigo-700" },
+          { label: "철저한 분리수거", pct: 18.8, color: "bg-slate-700" },
+          { label: "중고 거래 이용", pct: 7.4, color: "bg-slate-800" },
+          { label: "친환경 제품 구매", pct: 3.1, color: "bg-slate-900" }
+        ],
+        q2Title: "Q. 친환경 소비를 망설이게 되는 이유는? (*복수응답)",
+        q2Items: [
+          { label: "일반 제품보다 비싼 가격", pct: 58.3 },
+          { label: "제품 종류의 부족", pct: 36.7 },
+          { label: "진정한 친환경인지 의심", pct: 27.5 },
+          { label: "휴대 및 관리의 불편함", pct: 21.4 },
+          { label: "주변의 관심 부족", pct: 12.1 }
+        ],
+        sampleAnswer: `한국소비자원에서 2030 성인 남녀 1,200명을 대상으로 '친환경 소비 실천'을 주제로 설문 조사를 실시하였다.
+
+조사 결과, 전체 응답자의 84.6%가 친환경 소비를 실천할 의향이 있는 것으로 나타났다. 세부 내용을 살펴보면, 평소 가장 잘 실천하는 친환경 행동은 텀블러 사용이 39.5%로 1위를 차지하였고, 장바구니 이용 31.2%, 철저한 분리수거 18.8%가 그 뒤를 이었다. 반면 중고 거래 이용과 친환경 제품 구매는 각각 7.4%, 3.1%로 낮게 나타났다. 다음으로 친환경 소비를 망설이게 되는 이유에 대해서는 일반 제품보다 비싼 가격이 58.3%로 가장 높았고, 제품 종류의 부족 36.7%, 진정한 친환경인지에 대한 의심 27.5%, 휴대 및 관리의 불편함 21.4% 순이었다. 주변의 관심 부족은 12.1%로 가장 낮았다.
+
+이러한 결과는 젊은 세대가 환경 문제에 높은 관심을 가지고 일상 속 작은 실천을 이어가고 있음을 보여준다. 하지만 비싼 가격 때문에 실제 친환경 제품 구매로 이어지지 못하는 경우가 많으므로, 기업과 정부가 가격 부담을 줄이고 다양한 친환경 상품을 개발할 필요가 있는 것으로 보인다.`
+      },
+      {
+        headline: "직장인 79.5% ‘점심시간 자기계발’ 원한다",
+        source: "자료제공: 인크루트 (직장인 940명 설문조사 결과)",
+        orgName: "인크루트",
+        targetGroup: "직장인 940명",
+        topicKeyword: "점심시간 활용법",
+        mainStatText: "직장인의 79.5%가 점심시간을 활용해 자기계발이나 휴식을 취하고 싶다고 응답하였다.",
+        q1Title: "Q. 점심시간에 주로 하는 활동은?",
+        q1Items: [
+          { label: "산책 및 휴식", pct: 43.0, color: "bg-sky-500" },
+          { label: "동료와 대화", pct: 27.4, color: "bg-indigo-700" },
+          { label: "스마트폰 시청", pct: 16.5, color: "bg-slate-700" },
+          { label: "운동 및 헬스", pct: 8.6, color: "bg-slate-800" },
+          { label: "외국어 공부", pct: 4.5, color: "bg-slate-900" }
+        ],
+        q2Title: "Q. 점심시간이 더 길어진다면 하고 싶은 일은? (*복수응답)",
+        q2Items: [
+          { label: "부족한 낮잠 보충", pct: 49.2 },
+          { label: "헬스/요가 등 운동", pct: 38.4 },
+          { label: "독서 및 외국어 학습", pct: 29.1 },
+          { label: "은행/병원 볼일 보기", pct: 24.6 },
+          { label: "맛집 탐방", pct: 19.5 }
+        ],
+        sampleAnswer: `인크루트에서 직장인 940명을 대상으로 '점심시간 활용법'에 대해 설문 조사를 실시하였다.
+
+설문 조사 결과, 직장인의 79.5%가 점심시간을 자기계발이나 충분한 휴식을 위해 활용하고 싶다고 답변하였다. 세부 응답을 살펴보면, 현재 점심시간에 주로 하는 활동은 산책 및 휴식이 43.0%로 가장 많았으며, 동료와 대화 27.4%, 스마트폰 시청 16.5% 순으로 나타났다. 반면 운동 및 헬스와 외국어 공부는 각각 8.6%, 4.5%로 매우 낮았다. 다음으로 점심시간이 더 길어진다면 하고 싶은 일에 대해서는 부족한 낮잠 보충이 49.2%로 1위를 차지하였고, 헬스나 요가 등 운동 38.4%, 독서 및 외국어 학습 29.1%, 은행이나 병원 볼일 보기 24.6%가 그 뒤를 이었다. 맛집 탐방은 19.5%로 가장 낮게 나타났다.
+
+이러한 결과를 통해 많은 직장인이 바쁜 일상 속에서 점심시간을 이용해 피로를 풀거나 자투리 시간을 알차게 보내고 싶어 함을 알 수 있다. 현재는 시간 부족으로 운동이나 공부를 하기 어렵지만, 여유 시간이 주어진다면 건강 관리와 자기계발에 투자하려는 직장인이 많은 것으로 보인다.`
+      }
+    ];
+
+    // 랜덤 수치 변형 생성기 (프리셋을 기반으로 새로운 수치나 주제를 무한히 조합 가능)
+    const EXTRA_SURVEY_TEMPLATES = [
+      {
+        headlinePrefix: "성인 남녀",
+        headlineSuffix: "‘독서 습관 형성’ 필요하다",
+        source: "자료제공: 문화체육관광부 (성인 남녀 1,500명 설문조사 결과)",
+        orgName: "문화체육관광부",
+        targetGroup: "성인 남녀 1,500명",
+        topicKeyword: "독서 습관",
+        mainVerb: "독서 습관을 기르는 것이 필요하다고 응답하였다.",
+        q1Title: "Q. 주로 책을 읽는 시간대는?",
+        q1Labels: ["잠자기 전", "출퇴근 시간", "주말 오후", "점심시간", "새벽 시간"],
+        q2Title: "Q. 책을 읽지 못하게 되는 가장 큰 이유는? (*복수응답)",
+        q2Labels: ["스마트폰·영상 시청", "업무·학업으로 바빠서", "어떤 책을 읽을지 몰라서", "책 가격이 부담되어서", "주변이 시끄러워서"],
+        interpretationHint: "스마트폰 사용 증가와 바쁜 일상 때문에 독서 시간이 줄어들고 있음을 알 수 있다."
+      },
+      {
+        headlinePrefix: "대학생",
+        headlineSuffix: "‘해외 봉사 및 어학연수’ 경험 희망",
+        source: "자료제공: 한국장학재단 (대학생 1,020명 설문조사 결과)",
+        orgName: "한국장학재단",
+        targetGroup: "대학생 1,020명",
+        topicKeyword: "방학 중 해외 활동",
+        mainVerb: "방학을 이용해 해외 경험을 해 보고 싶다고 답변하였다.",
+        q1Title: "Q. 가장 선호하는 해외 활동 유형은?",
+        q1Labels: ["어학연수", "해외 배낭여행", "해외 봉사활동", "해외 인턴십", "교환학생"],
+        q2Title: "Q. 해외 활동을 준비할 때 가장 큰 어려움은? (*복수응답)",
+        q2Labels: ["비용 및 경제적 부담", "외국어 의사소통 걱정", "안전 및 치안 문제", "정보 부족", "학점 및 졸업 지연 걱정"],
+        interpretationHint: "글로벌 역량을 키우고 싶지만 경제적 비용과 언어 장벽에 부담을 느끼는 학생이 많은 것으로 보인다."
+      },
+      {
+        headlinePrefix: "1인 가구",
+        headlineSuffix: "‘혼밥·배달 음식’ 주 3회 이상 이용",
+        source: "자료제공: 한국농수산식품유통공사 (1인 가구 1,100명 설문조사 결과)",
+        orgName: "한국농수산식품유통공사",
+        targetGroup: "1인 가구 1,100명",
+        topicKeyword: "1인 가구 식생활",
+        mainVerb: "주 3회 이상 혼자 식사하거나 배달 음식을 이용하는 것으로 나타났다.",
+        q1Title: "Q. 평소 가장 많이 선택하는 식사 방법은?",
+        q1Labels: ["배달 음식 주문", "간편식·밀키트", "직접 요리하기", "편의점 도시락", "외식하기"],
+        q2Title: "Q. 식사 메뉴를 고를 때 가장 중요한 기준은? (*복수응답)",
+        q2Labels: ["합리적인 가격", "조리 및 주문의 편리함", "음식의 맛", "영양 균형과 건강", "빠른 배달 시간"],
+        interpretationHint: "1인 가구 증가와 함께 시간과 비용을 아낄 수 있는 편리한 식사 방식을 선호하기 때문으로 보인다."
+      }
+    ];
+
+    // =========================================================================
+    // 3. 상태 변수 관리
+    // =========================================================================
+    let currentTopicIndex = 0;
+    let currentSurveyData = SURVEY_PRESETS[0];
+    let surveyCounter = 0;
+    let currentInputMode = 'text'; // 'text' | 'image'
+    let uploadedImageBase64 = null;
+    let uploadedImageMimeType = null;
+
+    // 타이머 상태 (기본 35분 = 2100초, 사용자 설정 가능)
+    let customMinutes = 35;
+    let timerSeconds = customMinutes * 60;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    // =========================================================================
+    // 4. 초기화 및 주제 전환 함수
+    // =========================================================================
+    window.onload = function () {
+      selectTopic(0);
+    };
+
+    function selectTopic(index) {
+      currentTopicIndex = index;
+      const topic = TOPICS[index];
+
+      // 탭 스타일 업데이트
+      document.querySelectorAll('.topic-tab').forEach((btn, i) => {
+        const badgeSpan = btn.querySelector('span:first-child');
+        if (i === index) {
+          btn.className = "topic-tab shrink-0 px-4 py-2 rounded-xl text-sm font-bold bg-[#862633] text-white shadow-sm transition flex items-center gap-2";
+          badgeSpan.className = "w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold bg-white text-[#862633]";
+        } else {
+          btn.className = "topic-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-white text-stone-600 border border-stone-200 hover:bg-stone-100 transition flex items-center gap-2";
+          badgeSpan.className = "w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold bg-stone-200 text-stone-700";
+        }
+      });
+
+      // 기본 정보 렌더링
+      document.getElementById('topicBadge').textContent = topic.badge;
+      document.getElementById('topicTitle').textContent = topic.title;
+      document.getElementById('topicDescription').textContent = topic.description;
+
+      // 주제 3(설문조사) 전용 UI 토글
+      const newChartBtn = document.getElementById('newChartBtn');
+      const surveyContainer = document.getElementById('surveyGraphicContainer');
+      if (index === 2) {
+        newChartBtn.classList.remove('hidden');
+        surveyContainer.classList.remove('hidden');
+        renderSurveyInfographic(currentSurveyData);
+      } else {
+        newChartBtn.classList.add('hidden');
+        surveyContainer.classList.add('hidden');
+      }
+
+      // 구조 개요 렌더링
+      const structureList = document.getElementById('structureList');
+      structureList.innerHTML = topic.structure.map(sec => `
+        <div class="flex items-start gap-2.5 bg-white p-2.5 rounded-lg border border-stone-200/80">
+          <span class="shrink-0 px-2 py-0.5 rounded-md bg-stone-800 text-white text-xs font-bold mt-0.5">${sec.part}</span>
+          <ul class="text-xs sm:text-sm text-stone-700 space-y-0.5">
+            ${sec.items.map(item => `<li>• ${item}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      // 유용한 문형 표현 렌더링
+      const expContainer = document.getElementById('helperContent-expressions');
+      expContainer.innerHTML = topic.expressions.map(exp => `
+        <div class="p-3 rounded-xl bg-stone-50 border border-stone-200/80 space-y-1">
+          <div class="font-bold text-[#862633] text-xs sm:text-sm">${exp.pattern}</div>
+          <div class="text-xs text-stone-600">예) ${exp.example}</div>
+        </div>
+      `).join('');
+
+      // 모범 답안 본문 세팅 및 다시 가리기 초기화
+      const sampleText = index === 2 ? currentSurveyData.sampleAnswer : topic.sampleAnswer;
+      document.getElementById('sampleBody').textContent = sampleText;
+      hideSampleAnswer();
+    }
+
+    // =========================================================================
+    // 5. 설문조사 그래프 렌더링 & 동적 생성기 (주제 3)
+    // =========================================================================
+    function renderSurveyInfographic(data) {
+      const container = document.getElementById('surveyGraphicContainer');
+
+      // Q1 가로 누적 비율 막대 그래프 생성
+      const q1BarsHtml = data.q1Items.map((item, idx) => {
+        // 너무 좁은 칸은 글자가 겹치지 않도록 최소 너비 시각 보정
+        const displayWidth = Math.max(item.pct, 8);
+        return `
+          <div style="width: ${displayWidth}%" class="${item.color} text-white py-3 px-1 flex flex-col items-center justify-center text-center border-r border-white/20 last:border-r-0 relative transition-all">
+            ${idx === 0 ? '<span class="text-amber-300 text-xs leading-none mb-0.5">👑</span>' : ''}
+            <span class="text-[11px] sm:text-xs font-bold leading-tight truncate max-w-full">${item.label}</span>
+            <span class="text-[11px] sm:text-sm font-extrabold mt-0.5">${item.pct}%</span>
+          </div>
+        `;
+      }).join('');
+
+      // Q2 가로 막대 그래프 생성
+      const maxQ2 = Math.max(...data.q2Items.map(i => i.pct), 60);
+      const q2BarsHtml = data.q2Items.map(item => {
+        const barWidth = Math.round((item.pct / maxQ2) * 100);
+        return `
+          <div class="grid grid-cols-12 items-center gap-2 text-xs">
+            <div class="col-span-5 text-right font-semibold text-stone-700 truncate" title="${item.label}">
+              ${item.label}
+            </div>
+            <div class="col-span-7 flex items-center gap-2">
+              <div class="flex-1 bg-stone-200/70 rounded-r-md h-4 overflow-hidden">
+                <div class="bg-sky-500 h-full rounded-r-md transition-all duration-500" style="width: ${barWidth}%"></div>
+              </div>
+              <span class="font-bold text-stone-800 w-11 text-left">${item.pct}%</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="text-center space-y-1 pb-3 border-b border-sky-200">
+          <h4 class="text-base sm:text-lg font-extrabold text-stone-900 tracking-tight">${data.headline}</h4>
+          <p class="text-[11px] text-stone-500 font-medium">| ${data.source}</p>
+        </div>
+
+        <!-- 세부 질문 1 -->
+        <div class="mt-3.5 space-y-2">
+          <div class="mx-auto max-w-md bg-white border border-sky-300 rounded-full py-1 px-3 text-center text-xs font-bold text-sky-900 shadow-xs">
+            ${data.q1Title}
+          </div>
+          <div class="flex rounded-xl overflow-hidden shadow-sm border border-stone-300">
+            ${q1BarsHtml}
+          </div>
+        </div>
+
+        <!-- 세부 질문 2 -->
+        <div class="mt-4 space-y-2.5">
+          <div class="mx-auto max-w-md bg-white border border-sky-300 rounded-full py-1 px-3 text-center text-xs font-bold text-sky-900 shadow-xs">
+            ${data.q2Title}
+          </div>
+          <div class="bg-white/90 rounded-xl p-3 border border-stone-200 space-y-2">
+            ${q2BarsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function generateRandomSurvey() {
+      surveyCounter++;
+
+      // 처음 몇 번은 완성도 높은 프리셋 순환, 이후에는 동적 랜덤 수치 조합 생성
+      if (surveyCounter < SURVEY_PRESETS.length) {
+        currentSurveyData = SURVEY_PRESETS[surveyCounter];
+      } else {
+        const tpl = EXTRA_SURVEY_TEMPLATES[(surveyCounter - SURVEY_PRESETS.length) % EXTRA_SURVEY_TEMPLATES.length];
+        const mainPct = (Math.floor(Math.random() * 180) + 750) / 10; // 75.0% ~ 92.9%
+
+        // 합이 100.0%가 되는 5개 내림차순 비율 생성
+        let w = [
+          Math.floor(Math.random() * 15) + 34,
+          Math.floor(Math.random() * 12) + 24,
+          Math.floor(Math.random() * 10) + 15,
+          Math.floor(Math.random() * 6) + 5,
+          0
+        ];
+        const sum4 = w[0] + w[1] + w[2] + w[3];
+        w[4] = Math.max(2, 100 - sum4);
+        // 정확한 합계 보정
+        const total = w.reduce((a, b) => a + b, 0);
+        w[0] += (100 - total);
+        w.sort((a, b) => b - a);
+
+        const colors = ["bg-sky-500", "bg-indigo-700", "bg-slate-700", "bg-slate-800", "bg-slate-900"];
+        const q1Items = tpl.q1Labels.map((label, i) => ({
+          label,
+          pct: Number(w[i].toFixed(1)),
+          color: colors[i]
+        }));
+
+        // 복수응답 내림차순 5개 비율 생성
+        let q2Pcts = [
+          (Math.floor(Math.random() * 150) + 450) / 10,
+          (Math.floor(Math.random() * 100) + 340) / 10,
+          (Math.floor(Math.random() * 80) + 250) / 10,
+          (Math.floor(Math.random() * 60) + 180) / 10,
+          (Math.floor(Math.random() * 50) + 110) / 10
+        ].sort((a, b) => b - a);
+
+        const q2Items = tpl.q2Labels.map((label, i) => ({
+          label,
+          pct: q2Pcts[i]
+        }));
+
+        const generatedSample = `${tpl.orgName}에서 ${tpl.targetGroup}을 대상으로 '${tpl.topicKeyword}'에 대해 설문 조사를 실시하였다.
+
+설문 조사 결과, 전체의 ${mainPct}%가 ${tpl.mainVerb} 세부 질문에 대한 응답을 살펴보면, 먼저 첫 번째 질문에 대해서는 '${q1Items[0].label}'이(가) ${q1Items[0].pct}%의 응답률을 얻어 1위를 차지하였으며, '${q1Items[1].label}' ${q1Items[1].pct}%, '${q1Items[2].label}' ${q1Items[2].pct}% 순으로 나타났다. 반면 '${q1Items[3].label}'와 '${q1Items[4].label}'은 각각 ${q1Items[3].pct}%, ${q1Items[4].pct}%로 낮게 나타났다. 다음으로 두 번째 질문에 대한 응답은 '${q2Items[0].label}'이(가) ${q2Items[0].pct}%로 가장 많았고, '${q2Items[1].label}' ${q2Items[1].pct}%, '${q2Items[2].label}' ${q2Items[2].pct}%, '${q2Items[3].label}' ${q2Items[3].pct}%가 그 뒤를 이었다. '${q2Items[4].label}'은(는) ${q2Items[4].pct}%로 가장 낮았다.
+
+이러한 조사 결과를 통해 ${tpl.interpretationHint}`;
+
+        currentSurveyData = {
+          headline: `${tpl.headlinePrefix} ${mainPct}% ${tpl.headlineSuffix}`,
+          source: tpl.source,
+          orgName: tpl.orgName,
+          targetGroup: tpl.targetGroup,
+          topicKeyword: tpl.topicKeyword,
+          mainStatText: `전체의 ${mainPct}%가 ${tpl.mainVerb}`,
+          q1Title: tpl.q1Title,
+          q1Items,
+          q2Title: tpl.q2Title,
+          q2Items,
+          sampleAnswer: generatedSample
+        };
+      }
+
+      renderSurveyInfographic(currentSurveyData);
+      document.getElementById('sampleBody').textContent = currentSurveyData.sampleAnswer;
+      hideSampleAnswer();
+      showToast("📊 새로운 설문조사 그래프가 만들어졌습니다!");
+    }
+
+    // =========================================================================
+    // 6. 보조 패널(유용한 표현 / 모범 답안) 및 입력 모드 제어
+    // =========================================================================
+    function toggleHelperTab(tabName) {
+      const expBtn = document.getElementById('helperTab-expressions');
+      const smpBtn = document.getElementById('helperTab-sample');
+      const expContent = document.getElementById('helperContent-expressions');
+      const smpContent = document.getElementById('helperContent-sample');
+
+      if (tabName === 'expressions') {
+        expBtn.className = "py-3 px-4 text-xs sm:text-sm font-bold text-[#862633] bg-white border-b-2 border-[#862633] transition";
+        smpBtn.className = "py-3 px-4 text-xs sm:text-sm font-semibold text-stone-500 hover:text-stone-800 transition";
+        expContent.classList.remove('hidden');
+        smpContent.classList.add('hidden');
+      } else {
+        smpBtn.className = "py-3 px-4 text-xs sm:text-sm font-bold text-[#862633] bg-white border-b-2 border-[#862633] transition";
+        expBtn.className = "py-3 px-4 text-xs sm:text-sm font-semibold text-stone-500 hover:text-stone-800 transition";
+        smpContent.classList.remove('hidden');
+        expContent.classList.add('hidden');
+      }
+    }
+
+    function revealSampleAnswer() {
+      document.getElementById('sampleBlurNotice').classList.add('hidden');
+      document.getElementById('sampleAnswerText').classList.remove('hidden');
+    }
+
+    function hideSampleAnswer() {
+      document.getElementById('sampleBlurNotice').classList.remove('hidden');
+      document.getElementById('sampleAnswerText').classList.add('hidden');
+    }
+
+    function switchInputMode(mode) {
+      currentInputMode = mode;
+      const textBtn = document.getElementById('modeBtn-text');
+      const imgBtn = document.getElementById('modeBtn-image');
+      const textArea = document.getElementById('inputArea-text');
+      const imgArea = document.getElementById('inputArea-image');
+      const textControls = document.getElementById('textModeControls');
+
+      if (mode === 'text') {
+        textBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-stone-900 shadow-sm transition flex items-center gap-1.5";
+        imgBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 transition flex items-center gap-1.5";
+        textArea.classList.remove('hidden');
+        imgArea.classList.add('hidden');
+        textControls.classList.remove('hidden');
+      } else {
+        imgBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-stone-900 shadow-sm transition flex items-center gap-1.5";
+        textBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 transition flex items-center gap-1.5";
+        imgArea.classList.remove('hidden');
+        textArea.classList.add('hidden');
+        textControls.classList.add('hidden');
+      }
+    }
+
+    function updateCharCount() {
+      const text = document.getElementById('essayTextarea').value;
+      document.getElementById('charCountWithSpace').textContent = text.length;
+      document.getElementById('charCountNoSpace').textContent = text.replace(/\s/g, '').length;
+    }
+
+    function toggleLinedPaper() {
+      const textarea = document.getElementById('essayTextarea');
+      const checked = document.getElementById('linedPaperToggle').checked;
+      if (checked) {
+        textarea.classList.add('lined-paper');
+      } else {
+        textarea.classList.remove('lined-paper');
+      }
+    }
+
+    function clearEssayText() {
+      document.getElementById('essayTextarea').value = '';
+      updateCharCount();
+    }
+
+    // 손글씨 이미지 업로드 처리
+    function handleImageUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showToast("⚠️ 이미지 파일(JPG, PNG 등)만 올릴 수 있어요.");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        uploadedImageMimeType = file.type;
+        uploadedImageBase64 = dataUrl.split(',')[1];
+
+        document.getElementById('imagePreview').src = dataUrl;
+        document.getElementById('imageFileName').textContent = file.name;
+        document.getElementById('uploadPlaceholder').classList.add('hidden');
+        document.getElementById('imagePreviewWrapper').classList.remove('hidden');
+        showToast("✅ 손글씨 사진이 준비되었습니다!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeUploadedImage() {
+      uploadedImageBase64 = null;
+      uploadedImageMimeType = null;
+      document.getElementById('handwritingInput').value = '';
+      document.getElementById('imagePreview').src = '';
+      document.getElementById('uploadPlaceholder').classList.remove('hidden');
+      document.getElementById('imagePreviewWrapper').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 7. 타이머 기능
+    // =========================================================================
+    function setCustomTimerMinutes() {
+      const input = document.getElementById('customMinutesInput');
+      let mins = parseInt(input.value, 10);
+      if (isNaN(mins) || mins < 1) mins = 1;
+      if (mins > 180) mins = 180;
+      input.value = mins;
+      customMinutes = mins;
+      resetTimer();
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+      const secs = (timerSeconds % 60).toString().padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerToggleBtn');
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        btn.textContent = "계속";
+      } else {
+        isTimerRunning = true;
+        btn.textContent = "일시정지";
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            btn.textContent = "시작";
+            showToast(`⏰ 설정한 ${customMinutes}분이 지났습니다! 답안을 확인하고 채점해 보세요.`);
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      timerSeconds = customMinutes * 60;
+      updateTimerDisplay();
+      document.getElementById('timerToggleBtn').textContent = "시작";
+    }
+
+    // =========================================================================
+    // 8. Gemini API를 이용한 AI 채점 및 첨삭 기능 (텍스트 + 손글씨 사진 지원)
+    // =========================================================================
+    async function submitForGrading() {
+      const topic = TOPICS[currentTopicIndex];
+
+      // 입력 검증
+      if (currentInputMode === 'text') {
+        const text = document.getElementById('essayTextarea').value.trim();
+        if (text.length < 20) {
+          showToast("✍️ 채점을 받으려면 최소 20자 이상 글을 작성해 주세요.");
+          return;
+        }
+      } else {
+        if (!uploadedImageBase64) {
+          showToast("📷 먼저 손글씨 답안 사진을 올려주세요.");
+          return;
+        }
+      }
+
+      // 주제 컨텍스트 구성 (주제 3의 경우 현재 표시된 그래프 데이터 포함)
+      let topicContext = `시험 주제: ${topic.title}\n필수 구성 요소:\n` +
+        topic.structure.map(s => `- ${s.part}: ${s.items.join(', ')}`).join('\n');
+
+      if (currentTopicIndex === 2) {
+        const d = currentSurveyData;
+        topicContext += `\n\n[현재 제시된 설문조사 그래프 정보]\n` +
+          `- 제목: ${d.headline}\n` +
+          `- 출처/대상: ${d.source}\n` +
+          `- ${d.q1Title}: ` + d.q1Items.map(i => `${i.label} ${i.pct}%`).join(', ') + `\n` +
+          `- ${d.q2Title}: ` + d.q2Items.map(i => `${i.label} ${i.pct}%`).join(', ');
+      }
+
+      const systemInstruction = `당신은 대학교 한국어교육원 '한국어 중급 II (4급)' 과정의 친절하고 꼼꼼한 한국어 선생님입니다.
+학생이 쓰기 시험을 준비하기 위해 작성한 에세이(직접 입력한 글 또는 손글씨 사진)를 채점하고 첨삭해 주세요.
+
+[중요 규칙]
+1. 모든 피드백은 한국어 중급 II(4급) 학생이 쉽게 이해할 수 있도록 **쉽고 자연스럽고 따뜻한 한국어**로 작성하세요. 어려운 문법 용어는 피하고 쉽게 풀어 설명하세요.
+2. 학생이 손글씨 사진을 올린 경우, 먼저 사진 속 한국어 손글씨를 정확하게 읽어서 'transcribedText' 필드에 그대로 적어 주세요. (직접 텍스트로 입력한 경우 'transcribedText'는 빈 문자열 ""로 두세요.)
+3. 점수는 실제 시험 배점 기준에 맞추어 **10점 만점**으로 채점하세요 (0.5점 단위 가능).
+4. 맞춤법, 띄어쓰기, 조사/어미 오류, 어휘 선택 오류를 찾아 'corrections' 배열에 구체적으로 알려 주세요.
+5. 글의 구조(처음-중간-끝 / 서론-본론-결론)와 내용 완성도, 특히 설문조사 주제라면 그래프의 숫자(퍼센트)와 순위를 정확하게 썼는지 확인해 주세요.
+6. 마지막으로 학생의 원래 생각과 문장을 최대한 살리면서 더 자연스러운 한국어로 다듬은 'revisedEssay'를 작성해 주세요.`;
+
+      const userPrompt = currentInputMode === 'text'
+        ? `다음 주제에 대해 학생이 작성한 글입니다. 채점하고 첨삭해 주세요.\n\n${topicContext}\n\n[학생의 답안]\n${document.getElementById('essayTextarea').value.trim()}`
+        : `다음 주제에 대해 학생이 손으로 직접 쓴 답안 사진입니다. 먼저 사진 속 글씨를 정확히 읽고, 채점 및 첨삭을 진행해 주세요.\n\n${topicContext}`;
+
+      const userParts = [{ text: userPrompt }];
+      if (currentInputMode === 'image' && uploadedImageBase64) {
+        userParts.push({
+          inlineData: {
+            mimeType: uploadedImageMimeType || "image/jpeg",
+            data: uploadedImageBase64
+          }
+        });
+      }
+
+      const payload = {
+        contents: [{ role: "user", parts: userParts }],
+        systemInstruction: {
+          parts: [{ text: systemInstruction }]
+        },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              score: { type: "NUMBER", description: "10점 만점 기준 점수 (예: 8.5)" },
+              summary: { type: "STRING", description: "전체적인 총평 (2~3문장, 쉬운 한국어)" },
+              transcribedText: { type: "STRING", description: "손글씨 사진에서 인식한 전체 한국어 텍스트 (텍스트 입력 시 빈 문자열)" },
+              strengths: {
+                type: "ARRAY",
+                items: { type: "STRING" },
+                description: "학생이 잘한 점 2~3가지"
+              },
+              corrections: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    original: { type: "STRING", description: "틀리거나 어색한 원래 표현" },
+                    corrected: { type: "STRING", description: "올바르게 고친 표현" },
+                    reason: { type: "STRING", description: "왜 고쳐야 하는지 쉬운 한국어 설명" }
+                  },
+                  required: ["original", "corrected", "reason"]
+                },
+                description: "맞춤법, 띄어쓰기, 문법 오류 수정 목록"
+              },
+              structureFeedback: { type: "STRING", description: "글의 구조(처음-중간-끝) 및 내용 정확성에 대한 피드백" },
+              revisedEssay: { type: "STRING", description: "학생의 글을 바탕으로 자연스럽게 고친 전체 수정본" }
+            },
+            required: ["score", "summary", "transcribedText", "strengths", "corrections", "structureFeedback", "revisedEssay"]
+          }
+        }
+      };
+
+      // UI 로딩 상태 전환
+      const gradeBtn = document.getElementById('gradeBtn');
+      const loadingCard = document.getElementById('loadingCard');
+      const feedbackCard = document.getElementById('feedbackCard');
+
+      gradeBtn.disabled = true;
+      gradeBtn.classList.add('opacity-60', 'cursor-not-allowed');
+      loadingCard.classList.remove('hidden');
+      feedbackCard.classList.add('hidden');
+      loadingCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      try {
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+        const response = await fetchWithRetry(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+        const rawJsonText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+        if (!rawJsonText) {
+          throw new Error("응답 데이터가 비어 있습니다.");
+        }
+
+        const feedback = JSON.parse(rawJsonText);
+        renderFeedbackResult(feedback);
+      } catch (err) {
+        showToast("❌ 채점 중 잠시 문제가 생겼습니다. 다시 한 번 눌러 주세요.");
+      } finally {
+        gradeBtn.disabled = false;
+        gradeBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+        loadingCard.classList.add('hidden');
+      }
+    }
+
+    // 지수 백오프 재시도 fetch 유틸리티
+    async function fetchWithRetry(url, options, maxRetries = 4) {
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        const res = await fetch(url, options);
+        if (res.ok) return res;
+        if (attempt === maxRetries) {
+          throw new Error(`HTTP error: ${res.status}`);
+        }
+        await new Promise(resolve => setTimeout(resolve, delay));
+        delay *= 2;
+      }
+    }
+
+    // 채점 결과 화면 렌더링
+    function renderFeedbackResult(data) {
+      document.getElementById('feedbackScore').textContent = data.score;
+      document.getElementById('feedbackSummary').textContent = data.summary;
+
+      // 손글씨 인식 텍스트 처리
+      const transcribedSec = document.getElementById('transcribedSection');
+      if (currentInputMode === 'image' && data.transcribedText && data.transcribedText.trim().length > 0) {
+        document.getElementById('transcribedText').textContent = data.transcribedText;
+        transcribedSec.classList.remove('hidden');
+      } else {
+        transcribedSec.classList.add('hidden');
+      }
+
+      // 잘한 점
+      const strengthsEl = document.getElementById('feedbackStrengths');
+      strengthsEl.innerHTML = (data.strengths || []).map(item => `<li>${escapeHtml(item)}</li>`).join('');
+
+      // 고쳐야 할 부분
+      const correctionsEl = document.getElementById('feedbackCorrections');
+      if (!data.corrections || data.corrections.length === 0) {
+        correctionsEl.innerHTML = `
+          <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 text-sm text-stone-700">
+            큰 맞춤법이나 문법 오류가 발견되지 않았습니다. 아주 잘 썼어요! 🎉
+          </div>
+        `;
+      } else {
+        correctionsEl.innerHTML = data.corrections.map(c => `
+          <div class="p-3.5 rounded-xl bg-rose-50/50 border border-rose-200/80 space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+              <span class="line-through text-rose-700 bg-rose-100/80 px-2 py-0.5 rounded-md font-medium">${escapeHtml(c.original)}</span>
+              <span class="text-stone-400 font-bold">→</span>
+              <span class="text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded-md font-bold">${escapeHtml(c.corrected)}</span>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed">💡 ${escapeHtml(c.reason)}</p>
+          </div>
+        `).join('');
+      }
+
+      // 구조 및 내용 피드백
+      document.getElementById('feedbackStructure').textContent = data.structureFeedback;
+
+      // 수정본
+      document.getElementById('feedbackRevised').textContent = data.revisedEssay;
+
+      const feedbackCard = document.getElementById('feedbackCard');
+      feedbackCard.classList.remove('hidden');
+      feedbackCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // 수정본 클립보드 복사
+    function copyRevisedText() {
+      const text = document.getElementById('feedbackRevised').textContent;
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = text;
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempTextarea);
+      showToast("📋 수정본 글이 복사되었습니다!");
+    }
+
+    // 토스트 알림 표시
+    let toastTimeout = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = msg;
+      banner.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3200);
+    }
+
+    // XSS 방지용 이스케이프
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
